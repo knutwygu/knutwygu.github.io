@@ -81,6 +81,53 @@
                         <div class="project-header" onclick="toggleProject(this)">
                             <div class="project-title-area">
                                 <div class="project-meta">
+                                    <span class="project-id">Project_03</span>
+                                    <span class="project-year">2026 · in progress</span>
+                                </div>
+                                <h2 class="project-name">Diffusion-Based CSI Recovery for OFDM (with Gael Villanueva &amp; Kaylin Nguyen)<span class="project-year">2026 · in progress</span></h2>
+                            </div>
+                            <div class="project-tags hidden-mobile">
+                                <span>OFDM</span>
+                                <span>Acoustic Testbed</span>
+                                <span>Diffusion Models</span>
+                            </div>
+                            <svg class="toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="carousel-container">
+                                <button class="carousel-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
+                                <div class="carousel-track-wrapper">
+                                    <ul class="carousel-track">
+                                        <li class="carousel-slide"><img src="images/Project03_1.png" alt="Acoustic OFDM Testbed and Receiver Pipeline"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_2.png" alt="Hidden Jammer at +20 dB (Simulation)"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_3.png" alt="Hidden Jammer at +10 dB (Simulation)"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_4.png" alt="CSI Accuracy on Real Acoustic Recordings"></li>
+                                    </ul>
+                                </div>
+                                <button class="carousel-btn next" onclick="moveSlide(this, 1)">&#10095;</button>
+                            </div>
+
+                            <div class="project-desc">
+                                <p>Senior design project advised by Prof. Zhiying Wang. We built an acoustic OFDM link from a speaker, a microphone, and a shared-clock audio interface, and are testing whether a diffusion model trained on channel state information can recover the channel better than classical estimators when pilots are lost or jammed.</p>
+
+                                <ul>
+                                    <li><strong>Testbed:</strong> A 5–11 kHz, 128-subcarrier OFDM link over the air, recorded in eight sessions covering distance, speech, music, white noise, and partial obstruction.</li>
+                                    <li><strong>Hidden jammer:</strong> In simulation, once interpolation and LMMSE trust even 5% of jammed pilots, their error jumps by 10–30 dB, while the diffusion model degrades gradually and stays between −12 and −19 dB NMSE.</li>
+                                    <li><strong>Real recordings:</strong> Averaging eight diffusion samples beats LMMSE with a simulated prior in all eight sessions and comes within 0.8 dB of LMMSE with a measured prior.</li>
+                                    <li><strong>Next:</strong> Weight the training loss toward weak subcarriers, where most bit errors occur, and bring the hidden-jammer test onto hardware.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="project-item">
+                        <div class="project-header" onclick="toggleProject(this)">
+                            <div class="project-title-area">
+                                <div class="project-meta">
                                     <span class="project-id">Project_02</span>
                                     <span class="project-year">2026</span>
                                 </div>

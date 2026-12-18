@@ -590,7 +590,7 @@ main {
 .research-tags {
     display: flex;
     gap: 0.5rem;
-    margin-left: 0.1rem;
+    margin-left: 0;
     justify-content: flex-start; /* 核心修改：从 flex-end 改为 flex-start */
     flex-wrap: wrap; /* 建议加上，防止屏幕较小时标签超出边界 */
 }
@@ -701,7 +701,7 @@ main {
         flex-direction: column;
         align-items: flex-start;
         gap: 1.25rem;
-        padding: 2rem 1.5rem;
+        padding: 2rem 2rem; /* 左右 2rem，与正文左边缘对齐 */
     }
     
     .header-right {
@@ -714,8 +714,11 @@ main {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
-        padding: 2rem 1.5rem;
+        padding: 2rem 2rem; /* 左右 2rem，与正文左边缘对齐 */
     }
+
+    /* 胶囊标签在窄屏上间距收紧一点 */
+    .skills-list { gap: 0.75rem; }
 
     /* Project 列表修复 */
     .hidden-mobile { display: none; }
