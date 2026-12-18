@@ -81,6 +81,53 @@
                         <div class="project-header" onclick="toggleProject(this)">
                             <div class="project-title-area">
                                 <div class="project-meta">
+                                    <span class="project-id">Project_03</span>
+                                    <span class="project-year">2026 · in progress</span>
+                                </div>
+                                <h2 class="project-name">Diffusion-Based CSI Recovery for OFDM (with Gael Villanueva &amp; Kaylin Nguyen)<span class="project-year">2026 · in progress</span></h2>
+                            </div>
+                            <div class="project-tags hidden-mobile">
+                                <span>OFDM</span>
+                                <span>Software-Defined Radio</span>
+                                <span>Diffusion Models</span>
+                            </div>
+                            <svg class="toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="carousel-container">
+                                <button class="carousel-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
+                                <div class="carousel-track-wrapper">
+                                    <ul class="carousel-track">
+                                        <li class="carousel-slide"><img src="images/Project03_1.png" alt="Planned SDR Testbed"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_2.png" alt="OFDM Grid Under Jamming"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_3.png" alt="Channel Estimate Across Subcarriers"></li>
+                                        <li class="carousel-slide"><img src="images/Project03_4.png" alt="CSI Error vs Jamming Width"></li>
+                                    </ul>
+                                </div>
+                                <button class="carousel-btn next" onclick="moveSlide(this, 1)">&#10095;</button>
+                            </div>
+
+                            <div class="project-desc">
+                                <p>Senior design project advised by Prof. Zhiying Wang. We are building a real over-the-air OFDM link on software-defined radios, jamming it on purpose, and testing whether a diffusion model trained on channel state information can recover the signal better than classical estimation alone.</p>
+
+                                <ul>
+                                    <li><strong>Testbed:</strong> Two SDR nodes carry an OFDM link while a third injects controlled jamming, so every method is tested on real hardware rather than in simulation alone.</li>
+                                    <li><strong>Learned prior:</strong> A diffusion model trained on CSI learns what realistic channels look like, then fills in the subcarriers that jamming has corrupted.</li>
+                                    <li><strong>Comparison:</strong> Classical and learned recovery methods run side by side on the same received data.</li>
+                                    <li><strong>Demo goal:</strong> Stream music or images across the jammed link and compare three to four recovery methods live.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="project-item">
+                        <div class="project-header" onclick="toggleProject(this)">
+                            <div class="project-title-area">
+                                <div class="project-meta">
                                     <span class="project-id">Project_02</span>
                                     <span class="project-year">2026</span>
                                 </div>
