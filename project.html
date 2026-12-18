@@ -88,7 +88,7 @@
                             </div>
                             <div class="project-tags hidden-mobile">
                                 <span>OFDM</span>
-                                <span>Software-Defined Radio</span>
+                                <span>Acoustic Testbed</span>
                                 <span>Diffusion Models</span>
                             </div>
                             <svg class="toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -111,13 +111,13 @@
                             </div>
 
                             <div class="project-desc">
-                                <p>Senior design project advised by Prof. Zhiying Wang. We are building a real over-the-air OFDM link on software-defined radios, jamming it on purpose, and testing whether a diffusion model trained on channel state information can recover the signal better than classical estimation alone.</p>
+                                <p>Senior design project advised by Prof. Zhiying Wang. We built an acoustic OFDM link from a speaker, a microphone, and a shared-clock audio interface, and are testing whether a diffusion model trained on channel state information can recover the channel better than classical estimators when pilots are lost or jammed.</p>
 
                                 <ul>
-                                    <li><strong>Testbed:</strong> Two SDR nodes carry an OFDM link while a third injects controlled jamming, so every method is tested on real hardware rather than in simulation alone.</li>
-                                    <li><strong>Learned prior:</strong> A diffusion model trained on CSI learns what realistic channels look like, then fills in the subcarriers that jamming has corrupted.</li>
-                                    <li><strong>Comparison:</strong> Classical and learned recovery methods run side by side on the same received data.</li>
-                                    <li><strong>Demo goal:</strong> Stream music or images across the jammed link and compare three to four recovery methods live.</li>
+                                    <li><strong>Testbed:</strong> A 5–11 kHz, 128-subcarrier OFDM link over the air, recorded in eight sessions covering distance, speech, music, white noise, and partial obstruction.</li>
+                                    <li><strong>Hidden jammer:</strong> In simulation, once interpolation and LMMSE trust even 5% of jammed pilots, their error jumps by 10–30 dB, while the diffusion model degrades gradually and stays between −12 and −19 dB NMSE.</li>
+                                    <li><strong>Real recordings:</strong> Averaging eight diffusion samples beats LMMSE with a simulated prior in all eight sessions and comes within 0.8 dB of LMMSE with a measured prior.</li>
+                                    <li><strong>Next:</strong> Weight the training loss toward weak subcarriers, where most bit errors occur, and bring the hidden-jammer test onto hardware.</li>
                                 </ul>
                             </div>
                         </div>
