@@ -14,12 +14,29 @@
 <body>
     <div class="page-wrapper">
         <header class="page-header">
-            <a href="index.html" class="back-link">
-                <svg class="back-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-                </svg>
-                <span>Back to Home</span>
-            </a>
+            <nav class="site-menu">
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu-panel" aria-label="Open menu">
+                    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="menu-label">Menu</span>
+                    <svg class="menu-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="menu-panel" id="site-menu-panel">
+                    <a href="index.html" class="menu-link menu-home">
+                        <svg class="menu-home-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                        </svg>
+                        <span class="menu-title">Back to Home</span>
+                    </a>
+                    <div class="menu-divider"></div>
+                    <a href="about.html" class="menu-link"><span class="menu-num">01</span><span class="menu-title">About</span></a>
+                    <a href="demystified.html" class="menu-link"><span class="menu-num">02</span><span class="menu-title">Demystified</span></a>
+                    <a href="project.html" class="menu-link"><span class="menu-num">03</span><span class="menu-title">Project</span></a>
+                    <a href="research.html" class="menu-link"><span class="menu-num">04</span><span class="menu-title">Research</span></a>
+                    <a href="resume.html" class="menu-link is-current" aria-current="page"><span class="menu-num">05</span><span class="menu-title">Resume</span></a>
+                </div>
+            </nav>
             <div class="header-right">
                 <span class="logo-text">Knut W. Gu</span>
             </div>
@@ -198,5 +215,6 @@
              
         </footer>
     </div>
+    <script src="js/nav.js"></script>
 </body>
 </html>
