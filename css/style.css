@@ -586,7 +586,48 @@ main {
     width: 1.25rem;
     height: 1.25rem;
     color: var(--text-dim);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* 鼠标放到标题上时，右边的箭头和标题一起变青色 */
+.project-header:hover .toggle-icon,
+.research-header:hover .toggle-icon { color: var(--cyan); }
+
+/* 展开内容最下面的"收起"按钮 */
+.collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding: 0.45rem 1rem 0.45rem 0.8rem;
+    background: none;
+    border: 1px solid rgba(240, 244, 248, 0.1);
+    border-radius: 1rem;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.collapse-btn svg {
+    width: 0.9rem;
+    height: 0.9rem;
     transition: transform 0.3s ease;
+}
+
+.collapse-btn:hover,
+.collapse-btn:active {
+    color: var(--cyan);
+    border-color: rgba(79, 209, 197, 0.4);
+}
+
+.collapse-btn:hover svg { transform: translateY(-2px); }
+
+.collapse-btn:focus-visible {
+    outline: 1px solid rgba(79, 209, 197, 0.6);
+    outline-offset: 3px;
 }
 
 .project-item.active .toggle-icon {
