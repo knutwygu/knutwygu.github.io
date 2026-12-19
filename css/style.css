@@ -949,13 +949,17 @@ main {
     }
     .tip-num { display: inline; margin-top: 0; }
 
-   /* -----------------------------------
-       修复手机端加粗字体变白的问题
-       ----------------------------------- */
-    .project-desc strong,
-    .prose strong,
-    .research-details strong {
-        color: var(--text-muted) !important; /* 使用 !important 强制锁定为灰色，拒绝任何变白行为 */
-        font-weight: 600 !important;
+    /* Jargon Translator：手机上放进和 "Engineer's Fix" 一样的框，词条单独一行 */
+    .jargon-list {
+        background: rgba(79, 209, 197, 0.05);
+        border-left: 2px solid var(--cyan);
+        border-radius: 0 4px 4px 0;
+        padding: 1rem 1.1rem !important;
+        line-height: 1.55 !important;
     }
+    .jargon-list li + li { margin-top: 0.9rem; }
+    .jargon-list li strong { display: block; margin-bottom: 0.15rem; }
+
+    /* 加粗字体：手机和电脑保持一致（不再单独覆盖）。
+       之前手机上加粗发白，根因是没加载 600 字重，已在字体链接里修好 */
 }
