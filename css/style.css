@@ -631,8 +631,7 @@ main {
 }
 
 .project-item.active .toggle-icon {
-    transform: rotate(180deg);
-    color: var(--cyan);
+    transform: rotate(180deg); /* 展开时只翻转方向，颜色跟标题一样：只有鼠标放上去才变青色 */
 }
 
 .project-content {
