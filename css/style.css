@@ -787,6 +787,20 @@ main {
 
 .resume-category { color: var(--cyan); }
 
+/* Demystified 的 Tip_01 编号：电脑端在分类下面一行，手机端跟分类同一行 */
+.tip-num {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+/* 正文里的加粗：颜色跟随段落（灰色），只加粗，不变白。
+   带内联样式的 strong（如 "// The Engineer's Fix:"、Jargon 词条）不受影响 */
+.resume-content strong:not([style]) {
+    color: inherit !important;
+    font-weight: 600 !important;
+}
+
 .resume-content { flex: 1; }
 
 .resume-institution {
@@ -920,6 +934,20 @@ main {
     .menu-title { font-size: 1.2rem; }
     .menu-home .menu-title { font-size: 0.85rem; }
     .menu-divider { margin: 0.4rem 2rem; }
+
+    /* Resume / Demystified：分类和编号同一行，分割线上下间距收紧 */
+    .resume-wrapper { gap: 2.75rem; }
+    .resume-section { padding-top: 1.75rem; }
+    .resume-item { gap: 0.6rem; margin-bottom: 1.75rem; }
+    .resume-meta {
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.75rem;
+        padding-top: 0;
+    }
+    .tip-num { display: inline; margin-top: 0; }
 
    /* -----------------------------------
        修复手机端加粗字体变白的问题
