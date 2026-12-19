@@ -394,8 +394,25 @@ main {
     transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.menu-home:hover .menu-home-arrow { color: var(--cyan); transform: translateX(-4px); }
-.menu-home:hover .menu-title { transform: none; }
+.menu-home:hover .menu-home-arrow,
+.menu-home:active .menu-home-arrow { color: var(--cyan); transform: translateX(-4px); }
+.menu-home:hover .menu-title,
+.menu-home:active .menu-title { transform: none; color: var(--cyan); }
+
+/* 手机上手指按下时也变青色（:active），并去掉 iOS 默认的灰色点按底色 */
+.menu-link, .menu-toggle { -webkit-tap-highlight-color: transparent; }
+.menu-link:active .menu-num { color: var(--cyan); }
+.menu-link:active .menu-title { color: var(--cyan); }
+
+/* 电脑端鼠标悬停打开时，按钮和面板之间留的空隙用一块透明"桥"接上，鼠标移过去不会断 */
+.menu-panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1rem;
+    height: 1rem;
+}
 
 .menu-divider {
     height: 1px;
@@ -949,13 +966,20 @@ main {
     }
     .tip-num { display: inline; margin-top: 0; }
 
-   /* -----------------------------------
-       修复手机端加粗字体变白的问题
-       ----------------------------------- */
-    .project-desc strong,
-    .prose strong,
-    .research-details strong {
-        color: var(--text-muted) !important; /* 使用 !important 强制锁定为灰色，拒绝任何变白行为 */
-        font-weight: 600 !important;
+    /* Jargon Translator（手机）：每条左边一根淡青色细线，词条白色加粗单独一行 */
+    .jargon-list { line-height: 1.6 !important; }
+    .jargon-list li {
+        padding-left: 1rem;
+        border-left: 1px solid rgba(79, 209, 197, 0.35);
     }
+    .jargon-list li + li { margin-top: 1.25rem; }
+    .jargon-list li strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: var(--text-main) !important;
+        font-weight: 600;
+    }
+
+    /* 加粗字体：手机和电脑保持一致（不再单独覆盖）。
+       之前手机上加粗发白，根因是没加载 600 字重，已在字体链接里修好 */
 }
