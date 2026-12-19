@@ -49,3 +49,18 @@
         });
     });
 })();
+
+// 项目 / 研究展开内容最下面的 "Collapse" 按钮：
+// 先平滑滚回这一项的标题，再收起，这样不用自己往上划
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.collapse-btn');
+    if (!btn) return;
+    var item = btn.closest('.project-item');
+    if (!item) return;
+    var header = item.querySelector('.project-header, .research-header');
+    var sticky = document.querySelector('.page-header');
+    var offset = (sticky ? sticky.offsetHeight : 0) + 16;
+    var top = header.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    item.classList.remove('active');
+});
